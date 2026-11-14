@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Briefing Link da Bio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#490E00;--pri:#D83902;--peach:#F69B62;--paper:#FBF6F1;--line:#E6D8CC;--mute:#7B5C50;--err:#B02F00;--ease:cubic-bezier(.22,1,.36,1);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{font:500 17px/1.55 Manrope,system-ui,sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;opacity:.5;-webkit-mask:radial-gradient(ellipse at 28% 18%,#000,transparent 70%);mask:radial-gradient(ellipse at 28% 18%,#000,transparent 70%)}
+.app{position:relative;max-width:1180px;margin:0 auto;padding:0 24px}
+.top{display:flex;justify-content:space-between;align-items:center;height:76px}
+.top .logo{height:24px;width:auto;transition:opacity .4s}
+body[data-s=start] .top .logo,body[data-s=done] .top .logo{opacity:0}
+.meter{display:flex;gap:14px;font-weight:700;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.meter b{color:var(--pri)}
+body[data-s=start] .meter,body[data-s=done] .meter{visibility:hidden}
+.bar{position:relative;height:3px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pri),var(--peach));transition:width .7s var(--ease)}
+.layout{position:relative;display:grid;grid-template-columns:minmax(0,600px) 1fr;gap:72px;padding:56px 0 96px;align-items:start}
+.stage{min-height:420px}
+.ff{animation:inf .55s var(--ease)}.fb{animation:inb .55s var(--ease)}
+@keyframes inf{from{opacity:0;transform:translateX(28px)}}@keyframes inb{from{opacity:0;transform:translateX(-28px)}}
+h1{font-size:clamp(36px,6.4vw,62px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:28px 0 20px}
+h2{font-size:clamp(27px,4.4vw,40px);line-height:1.12;letter-spacing:-.03em;font-weight:700;margin:6px 0 10px;scroll-margin-top:90px}
+.lead{max-width:52ch;color:var(--mute);font-size:18px}
+.hint{color:var(--mute);font-size:16px;margin-bottom:26px;max-width:52ch}
+.opt-tag{display:inline-block;font-size:13px;font-weight:700;color:var(--ink);background:#F69B6240;border-radius:99px;padding:2px 10px;margin-bottom:10px}
+.logo-lg{height:40px;width:auto;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 36px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 14px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.chip i{font-style:normal;color:var(--pri)}
+.in{width:100%;font:inherit;font-size:18px;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:16px 18px;min-height:58px;transition:border-color .2s,box-shadow .2s;resize:vertical}
+textarea.in{min-height:150px;line-height:1.55}
+.in::placeholder{color:#B39C90}
+.in:hover{border-color:#D7C3B4}
+.in:focus{outline:none;border-color:var(--pri);box-shadow:0 0 0 4px #F69B6238}
+.sub{margin-top:14px}.sublabel{display:block;margin:22px 0 0;font-weight:700;font-size:15px}
+.sublabel+.sub{margin-top:8px}
+.opts{display:grid;gap:10px}
+.opt{position:relative;display:flex;gap:14px;align-items:center;min-height:58px;padding:14px 18px;background:#fff;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.opt:hover{border-color:var(--peach)}.opt:active{transform:scale(.99)}
+.opt input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opt:focus-within{outline:3px solid #F69B6270;outline-offset:2px}
+.mk{flex:none;width:22px;height:22px;border:1.5px solid #CDB8AA;border-radius:7px;display:grid;place-items:center;transition:.2s}
+.opt input[type=radio]+.mk{border-radius:50%}
+.mk::after{content:"";width:10px;height:6px;border:solid #fff;border-width:0 0 2.5px 2.5px;transform:rotate(-45) scale(0);margin-top:-2px;transition:transform .25s var(--ease)}
+.opt.on{border-color:var(--pri);background:#FFF1E9}
+.opt.on .mk{background:var(--pri);border-color:var(--pri)}.opt.on .mk::after{transform:rotate(-45deg) scale(1)}
+.err{min-height:24px;margin-top:12px;color:var(--err);font-weight:600;font-size:15px}
+.acts{display:flex;gap:12px;align-items:center;margin-top:20px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:17px;min-height:56px;padding:0 28px;border-radius:14px;border:1.5px solid transparent;cursor:pointer;display:inline-flex;align-items:center;gap:10px;transition:transform .2s var(--ease),background .2s,box-shadow .2s,border-color .2s}
+.btn:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+.pri{background:var(--pri);color:#fff;box-shadow:0 10px 24px -10px #D83902}
+.pri:hover{background:#BF3202;transform:translateY(-2px)}.pri:active{transform:scale(.98)}
+.pri .ar{transition:transform .25s var(--ease)}.pri:hover .ar{transform:translateX(4px)}
+.gh{background:transparent;color:var(--ink);border-color:var(--line)}
+.gh:hover{border-color:var(--ink)}
+.btn[disabled]{opacity:.7;cursor:wait}
+.sp{width:18px;height:18px;border:2.5px solid #fff6;border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.rev{border-top:1px solid var(--line);margin-top:24px}
+.row{display:grid;grid-template-columns:1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;font-weight:700;font-size:14px;color:var(--mute);margin-bottom:2px}
+.row p{white-space:pre-wrap;word-break:break-word}
+.lnk{font:inherit;font-weight:700;font-size:15px;color:var(--pri);background:none;border:0;cursor:pointer;align-self:start;padding:4px 0;text-decoration:underline;text-underline-offset:4px}
+.warn{background:#fff;border:1.5px solid var(--peach);border-radius:14px;padding:18px 20px;margin-top:22px;font-size:16px}
+.ok{width:84px;height:84px}
+.ok circle{stroke-dasharray:170;stroke-dashoffset:170;animation:dr 1s .1s var(--ease) forwards}
+.ok path{stroke-dasharray:50;stroke-dashoffset:50;animation:dr .6s .8s var(--ease) forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.sig{margin-top:44px;padding-top:24px;border-top:1px solid var(--line)}.sig .logo{height:22px;width:auto}
+aside{position:sticky;top:40px;justify-self:center;padding-top:6px}
+.phone{position:relative;width:250px;height:500px;border:1.5px solid var(--ink);border-radius:38px;background:#fff;padding:34px 22px 22px;display:flex;flex-direction:column;gap:11px;align-items:center;outline:1px dashed var(--peach);outline-offset:12px}
+.phone::before{content:"";position:absolute;top:10px;left:50%;width:56px;height:6px;margin-left:-28px;border-radius:9px;background:var(--line)}
+.blk{background:var(--line);border-radius:10px;transition:background .6s var(--ease),transform .6s var(--ease)}
+.blk.on{background:var(--pri);transform:scale(1.02)}.blk.on.pe{background:var(--peach)}
+.cap{margin-top:34px;max-width:250px;font-size:14px;color:var(--mute);text-align:center}
+.intro{position:fixed;inset:0;z-index:50;background:var(--ink);display:grid;place-items:center;overflow:hidden;transition:opacity .8s var(--ease),visibility .8s}
+.intro.out{opacity:0;visibility:hidden}
+.intro .g{position:absolute;inset:0;background-image:linear-gradient(#F69B6229 1px,transparent 1px),linear-gradient(90deg,#F69B6229 1px,transparent 1px);background-size:56px 56px;-webkit-mask:radial-gradient(circle,#000,transparent 72%);mask:radial-gradient(circle,#000,transparent 72%);opacity:0;animation:fd 1.4s .1s var(--ease) forwards}
+.gl{position:absolute;background:var(--peach);opacity:.45;left:50%;top:50%}
+.gl.h{height:1px;width:140vw;margin-left:-70vw;transform:scaleX(0);animation:sx 1.3s .3s var(--ease) forwards}
+.gl.v{width:1px;height:140vh;margin-top:-70vh;transform:scaleY(0);animation:sy 1.3s .4s var(--ease) forwards}
+.win{position:relative;width:min(560px,82vw);background:var(--paper);border-radius:18px;padding-bottom:38px;box-shadow:0 30px 80px #0006;opacity:0;transform:scale(.94);animation:pp 1s .55s var(--ease) forwards}
+.chrome{height:36px;display:flex;gap:7px;align-items:center;padding:0 15px;border-bottom:1px solid var(--line)}
+.chrome i{width:9px;height:9px;border-radius:50%;background:var(--line)}.chrome i:first-child{background:var(--pri)}.chrome i:nth-child(2){background:var(--peach)}
+.win .logo{display:block;width:78%;height:auto;margin:36px auto 0}
+.ld{position:absolute;bottom:13vh;left:50%;width:200px;margin-left:-100px;text-align:center;color:var(--peach);font-size:13px;font-weight:600;opacity:0;animation:fd .6s 1s forwards}
+.ld div{height:2px;background:#F69B6240;margin-bottom:12px;overflow:hidden}.ld i{display:block;height:100%;background:var(--peach);transform:scaleX(0);transform-origin:left;animation:sx 1.8s .9s cubic-bezier(.6,0,.3,1) forwards}
+.cur{position:absolute;left:50%;top:50%;width:22px;opacity:0;animation:cu 1.4s 1.1s var(--ease) forwards}
+@keyframes cu{0%{opacity:0;transform:translate(-30vw,22vh)}30%{opacity:1}100%{opacity:1;transform:translate(min(250px,34vw),52px)}}
+@keyframes fd{to{opacity:1}}@keyframes sx{to{transform:scaleX(1)}}@keyframes sy{to{transform:scaleY(1)}}@keyframes pp{to{opacity:1;transform:none}}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:28px 0 64px}aside{display:none}.btn{flex:1 1 auto;justify-content:center}.acts .pri{order:-1;width:100%}.stage{min-height:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+</style></head>
+<body data-s="start">
+<div class="intro" id="intro" aria-hidden="true"><div class="g"></div><div class="gl h"></div><div class="gl v"></div>
+<div class="win"><div class="chrome"><i></i><i></i><i></i></div><svg role="img" aria-label="Amorim" class="logo" viewBox="0 0 1209 213" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M283.375 212.911H227.105L59.8181 53.5904V0L283.375 212.911Z" fill="url(#paint0_linear_268_17_c)"/>
+<path d="M362.456 212.911H306.186L138.9 53.735V0L362.456 212.911Z" fill="url(#paint1_linear_268_17_c)"/>
+<path d="M405.038 170.329H532.784V212.911H405.038L362.456 170.329V42.583H405.038V170.329Z" fill="url(#paint2_linear_268_17_c)"/>
+<path d="M644.666 212.911H602.083V42.8491H644.666V212.911Z" fill="url(#paint3_linear_268_17_c)"/>
+<path d="M814.994 212.911H772.412V127.746H814.994V212.911Z" fill="url(#paint4_linear_268_17_c)"/>
+<path d="M884.294 212.911H841.712V0H884.294V212.911Z" fill="url(#paint5_linear_268_17_c)"/>
+<path d="M1059.88 42.583V0H1145.05L1208.92 63.8731V212.911H1166.34V85.1645L1123.76 42.583H1059.88L1081.17 63.8731V212.911H1038.59V85.1645L996.01 42.583H953.427V212.911H910.845V0H1017.3L1059.88 42.583Z" fill="url(#paint6_linear_268_17_c)"/>
+<path d="M48.9199 46.8904V134.808H101.893L140.166 173.081H48.9199V210.122H0V0L48.9199 46.8904Z" fill="url(#paint7_linear_268_17_c)"/>
+<path d="M575.367 42.583V170.329H532.784V42.583H405.038V0H532.784L575.367 42.583Z" fill="url(#paint8_linear_268_17_c)"/>
+<path d="M814.728 42.8491V85.4307L772.412 127.746H644.666L686.982 85.4307H772.412V42.8491H644.666V0H772.412L814.728 42.8491Z" fill="url(#paint9_linear_268_17_c)"/>
+<defs>
+<linearGradient id="paint0_linear_268_17_c" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint1_linear_268_17_c" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint2_linear_268_17_c" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint3_linear_268_17_c" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint4_linear_268_17_c" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint5_linear_268_17_c" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint6_linear_268_17_c" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint7_linear_268_17_c" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint8_linear_268_17_c" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint9_linear_268_17_c" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+</defs>
+</svg></div>
+<svg class="cur" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#D83902" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="ld"><div><i></i></div>Preparando seu briefing</div></div>
+<div class="app"><div class="top"><svg role="img" aria-label="Amorim" class="logo" viewBox="0 0 1209 213" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M283.375 212.911H227.105L59.8181 53.5904V0L283.375 212.911Z" fill="url(#paint0_linear_268_17_a)"/>
+<path d="M362.456 212.911H306.186L138.9 53.735V0L362.456 212.911Z" fill="url(#paint1_linear_268_17_a)"/>
+<path d="M405.038 170.329H532.784V212.911H405.038L362.456 170.329V42.583H405.038V170.329Z" fill="url(#paint2_linear_268_17_a)"/>
+<path d="M644.666 212.911H602.083V42.8491H644.666V212.911Z" fill="url(#paint3_linear_268_17_a)"/>
+<path d="M814.994 212.911H772.412V127.746H814.994V212.911Z" fill="url(#paint4_linear_268_17_a)"/>
+<path d="M884.294 212.911H841.712V0H884.294V212.911Z" fill="url(#paint5_linear_268_17_a)"/>
+<path d="M1059.88 42.583V0H1145.05L1208.92 63.8731V212.911H1166.34V85.1645L1123.76 42.583H1059.88L1081.17 63.8731V212.911H1038.59V85.1645L996.01 42.583H953.427V212.911H910.845V0H1017.3L1059.88 42.583Z" fill="url(#paint6_linear_268_17_a)"/>
+<path d="M48.9199 46.8904V134.808H101.893L140.166 173.081H48.9199V210.122H0V0L48.9199 46.8904Z" fill="url(#paint7_linear_268_17_a)"/>
+<path d="M575.367 42.583V170.329H532.784V42.583H405.038V0H532.784L575.367 42.583Z" fill="url(#paint8_linear_268_17_a)"/>
+<path d="M814.728 42.8491V85.4307L772.412 127.746H644.666L686.982 85.4307H772.412V42.8491H644.666V0H772.412L814.728 42.8491Z" fill="url(#paint9_linear_268_17_a)"/>
+<defs>
+<linearGradient id="paint0_linear_268_17_a" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint1_linear_268_17_a" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint2_linear_268_17_a" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint3_linear_268_17_a" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint4_linear_268_17_a" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint5_linear_268_17_a" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint6_linear_268_17_a" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint7_linear_268_17_a" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint8_linear_268_17_a" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint9_linear_268_17_a" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+</defs>
+</svg><div class="meter" id="meter"><span id="cnt"></span><b id="pct"></b></div></div></div>
+<div class="bar"><i id="fill"></i></div>
+<div class="app"><main class="layout"><section class="stage" id="stage" aria-live="polite"></section>
+<aside aria-hidden="true"><div class="phone" id="phone"></div><p class="cap">Sua página vai sendo montada a cada resposta.</p></aside></main></div>
+<script>
+const EMAIL="amorimdesigner22@gmail.com";
+/* ENVIO: defina ENDPOINT (ex.: https://formspree.io/f/SEU_ID) ao hospedar este arquivo no seu próprio domínio.
+   Aqui, no Claude, requisições externas são bloqueadas; o envio usa o banco da página (db) quando o cliente está conectado. */
+const ENDPOINT="";
+const LOGO=[`<svg role="img" aria-label="Amorim" class="logo-lg" viewBox="0 0 1209 213" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M283.375 212.911H227.105L59.8181 53.5904V0L283.375 212.911Z" fill="url(#paint0_linear_268_17_b)"/>
+<path d="M362.456 212.911H306.186L138.9 53.735V0L362.456 212.911Z" fill="url(#paint1_linear_268_17_b)"/>
+<path d="M405.038 170.329H532.784V212.911H405.038L362.456 170.329V42.583H405.038V170.329Z" fill="url(#paint2_linear_268_17_b)"/>
+<path d="M644.666 212.911H602.083V42.8491H644.666V212.911Z" fill="url(#paint3_linear_268_17_b)"/>
+<path d="M814.994 212.911H772.412V127.746H814.994V212.911Z" fill="url(#paint4_linear_268_17_b)"/>
+<path d="M884.294 212.911H841.712V0H884.294V212.911Z" fill="url(#paint5_linear_268_17_b)"/>
+<path d="M1059.88 42.583V0H1145.05L1208.92 63.8731V212.911H1166.34V85.1645L1123.76 42.583H1059.88L1081.17 63.8731V212.911H1038.59V85.1645L996.01 42.583H953.427V212.911H910.845V0H1017.3L1059.88 42.583Z" fill="url(#paint6_linear_268_17_b)"/>
+<path d="M48.9199 46.8904V134.808H101.893L140.166 173.081H48.9199V210.122H0V0L48.9199 46.8904Z" fill="url(#paint7_linear_268_17_b)"/>
+<path d="M575.367 42.583V170.329H532.784V42.583H405.038V0H532.784L575.367 42.583Z" fill="url(#paint8_linear_268_17_b)"/>
+<path d="M814.728 42.8491V85.4307L772.412 127.746H644.666L686.982 85.4307H772.412V42.8491H644.666V0H772.412L814.728 42.8491Z" fill="url(#paint9_linear_268_17_b)"/>
+<defs>
+<linearGradient id="paint0_linear_268_17_b" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint1_linear_268_17_b" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint2_linear_268_17_b" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint3_linear_268_17_b" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint4_linear_268_17_b" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint5_linear_268_17_b" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint6_linear_268_17_b" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint7_linear_268_17_b" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint8_linear_268_17_b" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint9_linear_268_17_b" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+</defs>
+</svg>`,`<svg role="img" aria-label="Amorim" class="logo" viewBox="0 0 1209 213" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M283.375 212.911H227.105L59.8181 53.5904V0L283.375 212.911Z" fill="url(#paint0_linear_268_17_d)"/>
+<path d="M362.456 212.911H306.186L138.9 53.735V0L362.456 212.911Z" fill="url(#paint1_linear_268_17_d)"/>
+<path d="M405.038 170.329H532.784V212.911H405.038L362.456 170.329V42.583H405.038V170.329Z" fill="url(#paint2_linear_268_17_d)"/>
+<path d="M644.666 212.911H602.083V42.8491H644.666V212.911Z" fill="url(#paint3_linear_268_17_d)"/>
+<path d="M814.994 212.911H772.412V127.746H814.994V212.911Z" fill="url(#paint4_linear_268_17_d)"/>
+<path d="M884.294 212.911H841.712V0H884.294V212.911Z" fill="url(#paint5_linear_268_17_d)"/>
+<path d="M1059.88 42.583V0H1145.05L1208.92 63.8731V212.911H1166.34V85.1645L1123.76 42.583H1059.88L1081.17 63.8731V212.911H1038.59V85.1645L996.01 42.583H953.427V212.911H910.845V0H1017.3L1059.88 42.583Z" fill="url(#paint6_linear_268_17_d)"/>
+<path d="M48.9199 46.8904V134.808H101.893L140.166 173.081H48.9199V210.122H0V0L48.9199 46.8904Z" fill="url(#paint7_linear_268_17_d)"/>
+<path d="M575.367 42.583V170.329H532.784V42.583H405.038V0H532.784L575.367 42.583Z" fill="url(#paint8_linear_268_17_d)"/>
+<path d="M814.728 42.8491V85.4307L772.412 127.746H644.666L686.982 85.4307H772.412V42.8491H644.666V0H772.412L814.728 42.8491Z" fill="url(#paint9_linear_268_17_d)"/>
+<defs>
+<linearGradient id="paint0_linear_268_17_d" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint1_linear_268_17_d" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint2_linear_268_17_d" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint3_linear_268_17_d" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint4_linear_268_17_d" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint5_linear_268_17_d" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint6_linear_268_17_d" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint7_linear_268_17_d" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint8_linear_268_17_d" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+<linearGradient id="paint9_linear_268_17_d" x1="0" y1="0" x2="72.7381" y2="413.011" gradientUnits="userSpaceOnUse">
+<stop stop-color="#F69B62"/>
+<stop offset="0.5" stop-color="#D83902"/>
+<stop offset="1" stop-color="#490E00"/>
+</linearGradient>
+</defs>
+</svg>`];
+const $=s=>document.querySelector(s),esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const LS={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}},d(k){try{localStorage.removeItem(k)}catch(e){}}};
+const KEY="amorim_briefing_v1",DONE="amorim_briefing_done",SEEN="amorim_intro_seen";
+const Q=[
+{k:"nome",kind:"text",l:"Nome completo",t:"Qual é o seu nome completo?",ph:"Ex.: Marina Souza Lima",req:1,ac:"name"},
+{k:"marca",kind:"text",l:"Empresa, marca ou perfil",t:"Qual é o nome da sua empresa, marca ou perfil profissional?",h:"Do jeito que deve aparecer na página.",ph:"Ex.: Studio Marina Lima",req:1},
+{k:"segmento",kind:"long",l:"Área de atuação e ofertas",t:"Em qual área você atua e quais serviços ou produtos oferece?",h:"Conte em poucas linhas o que você faz e o que vende.",ph:"Ex.: Sou nutricionista clínica. Ofereço consultas online, planos de acompanhamento e e-books.",req:1},
+{k:"instagram",kind:"url",l:"Instagram",t:"Qual é o endereço do seu perfil no Instagram?",h:"Pode ser o @ ou o link completo.",ph:"@seuperfil ou instagram.com/seuperfil",req:1},
+{k:"objetivo",kind:"multi",l:"Objetivo da página",t:"Qual é o principal objetivo da sua página Link da Bio?",h:"Você pode escolher mais de uma opção.",opts:["Apresentar meus serviços ou produtos","Direcionar clientes para o WhatsApp","Divulgar meus produtos e facilitar vendas","Reunir meus principais links e canais de atendimento","Fortalecer minha autoridade e presença digital","Outro"],other:1,req:1},
+{k:"publico",kind:"long",l:"Público-alvo",t:"Quem são as pessoas que você deseja alcançar com essa página?",h:"Idade, interesses, o que buscam em você.",ph:"Ex.: Mulheres de 25 a 45 anos que querem emagrecer com saúde e não têm tempo para academia.",req:1},
+{k:"conteudo",kind:"long",l:"Conteúdo da página",t:"Quais informações, serviços ou conteúdos precisam estar presentes na página?",h:"Liste os principais itens, um por linha.",ph:"Mini bio\nServiços e valores\nDepoimentos\nPerguntas frequentes",req:1},
+{k:"links",kind:"long",l:"Links e direcionamentos",t:"Quais links você deseja disponibilizar na sua página?",h:"Ex.: WhatsApp, Instagram, endereço, catálogo, agendamento, loja virtual, portfólio. Um por linha, com nome e link.",ph:"WhatsApp: https://wa.me/55...\nAgendamento: https://...\nCatálogo: https://...",req:1},
+{k:"identidade",kind:"single",l:"Identidade visual",t:"Sua marca já possui identidade visual definida?",opts:["Sim, tenho identidade visual completa","Tenho logo e algumas definições visuais","Ainda não tenho identidade visual definida"],extra:{k:"identidade_extra",l:"Cores, fontes ou outras referências (opcional)",ph:"Ex.: azul-marinho e dourado, fonte Montserrat"},req:1},
+{k:"referencias",kind:"long",l:"Referências visuais",t:"Existe algum site, Link da Bio ou referência visual que você gostaria de utilizar como inspiração?",h:"Pode compartilhar links de páginas que você considera bonitas, funcionais ou alinhadas ao estilo que deseja.",ph:"Cole links ou descreva o estilo que você admira",opt:1},
+{k:"materiais",kind:"multi",l:"Materiais disponíveis",t:"Você já possui os materiais necessários para o desenvolvimento?",h:"Marque tudo o que já tem em mãos.",opts:["Logo","Fotos profissionais","Textos e descrições","Identidade visual","Links e informações dos serviços","Ainda preciso organizar esses materiais"],req:1},
+{k:"extra",kind:"long",l:"Considerações adicionais",t:"Existe alguma informação, necessidade ou detalhe importante que ainda não mencionamos?",h:"Algo que você gostaria de compartilhar antes de começarmos.",ph:"Prazos, restrições, preferências, dúvidas...",opt:1}];
+const N=Q.length;let S={A:{},step:-1,sending:false,fail:false};
+try{const d=JSON.parse(LS.g(KEY)||"null");if(d&&d.A){S.A=d.A;S.step=Math.max(-1,Math.min(d.step,N))}}catch(e){}
+if(location.hash==="#novo"){LS.d(DONE);LS.d(KEY);S.A={};S.step=-1}
+if(LS.g(DONE))S.step=N+1;
+const save=()=>LS.s(KEY,JSON.stringify({A:S.A,step:S.step}));
+const val=q=>{const v=S.A[q.k];if(q.kind==="multi")return(v||[]).map(x=>x==="Outro"?"Outro: "+(S.A[q.k+"_outro"]||""):x).join("; ")||"—";let s=(v||"").trim();if(q.extra&&(S.A[q.extra.k]||"").trim())s+=" ("+S.A[q.extra.k].trim()+")";return s||"—"};
+const summary=()=>"BRIEFING LINK DA BIO\n\n"+Q.map((q,i)=>(i+1)+". "+q.l+"\n"+val(q)).join("\n\n");
+function check(q){const v=S.A[q.k];
+if(q.kind==="multi"){if(q.req&&!(v&&v.length))return"Selecione ao menos uma opção.";if(v&&v.includes("Outro")&&!(S.A[q.k+"_outro"]||"").trim())return"Descreva o “Outro” para continuar.";return""}
+if(q.kind==="single")return v?"":"Escolha uma opção para continuar.";
+const t=(v||"").trim();if(!t)return q.req?"Este campo é obrigatório.":"";
+if(q.kind==="url"&&!/^(@?[\w.]{2,30}|(https?:\/\/)?(www\.)?instagram\.com\/[\w.\/?=&-]+)$/i.test(t))return"Informe o @ do perfil ou o link do Instagram.";
+if(q.k==="nome"&&t.split(/\s+/).length<2)return"Informe nome e sobrenome.";return""}
+function body(q){const v=S.A[q.k];
+if(q.kind==="text"||q.kind==="url")return`<input class="in" id="f" type="text" inputmode="${q.kind==="url"?"url":"text"}" autocomplete="${q.ac||"off"}" autocapitalize="${q.kind==="url"?"none":"words"}" placeholder="${esc(q.ph)}" value="${esc(v)}" aria-label="${esc(q.l)}">`;
+if(q.kind==="long")return`<textarea class="in" id="f" rows="5" placeholder="${esc(q.ph)}" aria-label="${esc(q.l)}">${esc(v)}</textarea>`;
+const m=q.kind==="multi";
+let h=`<fieldset class="opts" style="border:0;padding:0">`+q.opts.map(o=>{const on=m?(v||[]).includes(o):v===o;return`<label class="opt${on?" on":""}"><input type="${m?"checkbox":"radio"}" name="${q.k}" value="${esc(o)}"${on?" checked":""}><span class="mk"></span><span>${esc(o)}</span></label>`}).join("")+`</fieldset>`;
+if(q.other&&(v||[]).includes("Outro"))h+=`<input class="in sub" id="f2" data-k="${q.k}_outro" placeholder="Qual seria?" value="${esc(S.A[q.k+"_outro"])}" aria-label="Outro objetivo">`;
+if(q.extra)h+=`<label class="sublabel" for="f2">${q.extra.l}</label><textarea class="in sub" id="f2" data-k="${q.extra.k}" rows="3" placeholder="${esc(q.extra.ph)}">${esc(S.A[q.extra.k])}</textarea>`;
+return h}
+const ar='<span class="ar">→</span>';
+function view(){const s=S.step;
+if(s<0)return`${LOGO[0]}<h1>Vamos construir sua presença digital?</h1><p class="lead">Antes de começar, precisamos conhecer um pouco mais sobre você, seu negócio e seus objetivos. Responda às perguntas abaixo para que possamos desenvolver uma página alinhada à sua identidade e às necessidades do seu público.</p><div class="chips"><span class="chip">Projeto: <i>Link da Bio</i></span><span class="chip">Tempo estimado: <i>3–5 minutos</i></span></div><button class="btn pri" data-a="go">Começar briefing ${ar}</button>`;
+if(s<N){const q=Q[s];return`${q.opt?'<span class="opt-tag">Opcional</span>':""}<h2 id="qt" tabindex="-1">${q.t}</h2>${q.h?`<p class="hint">${q.h}</p>`:'<div style="height:22px"></div>'}${body(q)}<p class="err" id="err" role="alert"></p><div class="acts"><button class="btn pri" data-a="next">${s===N-1?"Revisar respostas":"Continuar"} ${ar}</button><button class="btn gh" data-a="back">Voltar</button></div>`}
+if(s===N)return`<h2 id="qt" tabindex="-1">Confira suas respostas</h2><p class="hint">Revise antes de enviar. Você pode ajustar qualquer resposta.</p><div class="rev">${Q.map((q,i)=>`<div class="row"><div><small>${esc(q.l)}</small><p>${esc(val(q))}</p></div><button class="lnk" data-a="edit" data-i="${i}">Editar</button></div>`).join("")}</div>${S.fail?fail():""}<p class="err" id="err" role="alert"></p><div class="acts"><button class="btn pri" id="send" data-a="send">${S.sending?'<span class="sp"></span>Enviando':"Enviar briefing "+ar}</button><button class="btn gh" data-a="back">Voltar</button></div>`;
+return`<svg class="ok" viewBox="0 0 84 84" fill="none" stroke="#D83902" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="42" r="27"/><path d="M31 43l8 8 15-17"/></svg><h1 style="font-size:clamp(32px,5.4vw,52px)">Briefing enviado com sucesso!</h1><p class="lead">Obrigado por compartilhar as informações do seu projeto. Agora temos uma visão inicial do que você precisa para desenvolver uma página alinhada à sua marca e aos seus objetivos.</p><div class="sig">${LOGO[1]}</div>`}
+const fail=()=>`<div class="warn"><b>Não foi possível enviar automaticamente.</b> Suas respostas continuam salvas neste dispositivo. Use uma das opções abaixo para entregá-las ao designer.<div class="acts"><button class="btn pri" data-a="mail">Enviar por e-mail</button><button class="btn gh" data-a="copy">Copiar respostas</button></div></div>`;
+const stage=$("#stage");
+function draw(dir,focus){const s=S.step,bd=document.body;bd.dataset.s=s<0?"start":s>N?"done":s===N?"review":"q";
+const p=s<0?0:s>N?100:Math.round(Math.min(s,N)/N*100);
+$("#cnt").textContent=s>=0&&s<N?String(s+1).padStart(2,"0")+"/"+N:s===N?"Revisão":"";$("#pct").textContent=p+"%";$("#fill").style.width=p+"%";
+stage.className="stage";stage.innerHTML=view();void stage.offsetWidth;stage.className="stage "+(dir<0?"fb":"ff");
+document.querySelectorAll(".blk").forEach((b,i)=>b.classList.toggle("on",i<Math.min(s,N)||s>N));
+if(focus){const f=$("#f");if(f&&matchMedia("(hover:hover)").matches)f.focus({preventScroll:true});else{const t=$("#qt");t&&t.focus({preventScroll:true})}}
+if(dir)scrollTo({top:0,behavior:"smooth"})}
+function go(n,dir){S.step=n;save();draw(dir,true)}
+function next(){const q=Q[S.step],e=check(q);if(e){$("#err").textContent=e;const f=$("#f")||$("#f2");f&&f.focus();return}go(S.step+1,1)}
+async function send(){if(S.sending)return;S.sending=true;S.fail=false;draw(0,false);
+const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const data={id,enviadoEm:new Date().toISOString(),projeto:"Link da Bio",respostas:Q.map(q=>({pergunta:q.l,resposta:val(q)})),texto:summary()};
+let ok=false;
+try{if(ENDPOINT){const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});ok=r.ok}}catch(e){}
+if(!ok&&!ENDPOINT){try{if(window.claude&&claude.use){const db=await Promise.race([claude.use("db"),new Promise(r=>setTimeout(()=>r(null),8000))]);const u=await claude.use("user");const uid=u&&await u.id();if(db&&uid){await db.doc("briefings/"+uid).set(data);ok=true}}}catch(e){}}
+S.sending=false;
+if(ok){LS.s(DONE,"1");LS.d(KEY);S.step=N+1;draw(1,false);scrollTo({top:0})}else{S.fail=true;draw(0,false);$("#err").textContent="O envio não foi concluído.";}}
+stage.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
+if(a==="go")go(0,1);else if(a==="next")next();else if(a==="back")go(Math.max(S.step-1,-1),-1);else if(a==="edit")go(+b.dataset.i,-1);else if(a==="send")send();
+else if(a==="mail")location.href="mailto:"+EMAIL+"?subject="+encodeURIComponent("Briefing Link da Bio")+"&body="+encodeURIComponent(summary());
+else if(a==="copy"){try{await navigator.clipboard.writeText(summary());b.textContent="Respostas copiadas"}catch(x){b.textContent="Copie manualmente pela revisão"}}});
+stage.addEventListener("input",e=>{const t=e.target;if(t.id==="f")S.A[Q[S.step].k]=t.value;else if(t.dataset.k)S.A[t.dataset.k]=t.value;else return;const r=$("#err");r&&(r.textContent="");save()});
+stage.addEventListener("change",e=>{const t=e.target;if(t.type!=="checkbox"&&t.type!=="radio")return;const q=Q[S.step],had=(S.A[q.k]||[]).includes&&(S.A[q.k]||[]).includes("Outro");
+if(q.kind==="multi")S.A[q.k]=[...stage.querySelectorAll("input:checked")].map(i=>i.value);else S.A[q.k]=t.value;
+stage.querySelectorAll(".opt").forEach(l=>l.classList.toggle("on",l.querySelector("input").checked));
+const r=$("#err");r&&(r.textContent="");save();
+if(q.other&&had!==S.A[q.k].includes("Outro")){const f=document.activeElement&&document.activeElement.value;const old=stage.querySelector(".sub");old&&old.remove();if(S.A[q.k].includes("Outro")){stage.querySelector(".opts").insertAdjacentHTML("afterend",`<input class="in sub" id="f2" data-k="${q.k}_outro" placeholder="Qual seria?" aria-label="Outro objetivo">`)}}});
+stage.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT"&&e.target.type==="text"&&S.step>=0&&S.step<N){e.preventDefault();next()}});
+/* wireframe */
+const W=[["64px","64px","50%"],["70%","16px"],["50%","10px"],["22px","22px","50%"],["100%","40px"],["100%","40px"],["100%","40px"],["100%","40px"],["60%","14px"],["100%","28px"],["100%","46px"],["40%","8px"]];
+$("#phone").innerHTML=W.map((w,i)=>`<div class="blk${i%3===1?" pe":""}" style="width:${w[0]};height:${w[1]};${w[2]?"border-radius:"+w[2]+";":""}${i===0||i===3?"align-self:center;":""}"></div>`).join("");
+/* intro: só na primeira visita */
+(function(){const el=$("#intro");if(LS.g(SEEN)){el.remove();return}
+const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+setTimeout(()=>{el.classList.add("out");LS.s(SEEN,"1")},rm?300:2700);setTimeout(()=>el.remove(),rm?900:3600)})();
+draw(0,false);
+</script></body></html>
