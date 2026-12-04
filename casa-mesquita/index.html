@@ -233,6 +233,101 @@ body[data-s=start] .hero{display:grid}body[data-s=start] .app,body[data-s=start]
 }
 @media(prefers-reduced-motion:reduce){.hb-sheen{animation:none;display:none}}
 
+
+body[data-s="start"] .hero {
+  min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));
+  grid-template: auto / minmax(0, 1fr);
+  place-items:center;
+  padding:clamp(16px,5vw,64px);
+  background:#e9e5e2;
+  color:#290e06;
+}
+.hero::before,.hero::after{display:none}
+.cover-shell{
+  width:min(100%,1050px);
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);
+  padding:9px;
+  border:1px solid #fff;
+  border-radius:24px;
+  background:#fff;
+  box-shadow:0 24px 85px #3b160e12;
+}
+.cover-brand{
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:32px;
+  min-height:480px;
+  border-radius:16px;
+  padding:clamp(22px,4.2vw,48px);
+  background:
+    radial-gradient(ellipse at 38% 108%,#e76b32 0%,#f0955fe8 26%,transparent 60%),
+    radial-gradient(ellipse at 88% 68%,#ffe0ab 0%,transparent 54%),
+    linear-gradient(135deg,#faf0eb 4%,#f2c8b7 55%,#faeadb);
+}
+.cover-brand .logo{display:block;width:clamp(105px,13vw,150px);height:auto;filter:none}
+.cover-identity p{font-size:clamp(12px,1.5vw,15px);font-weight:750;color:#631e08;margin-bottom:5px}
+.cover-identity strong{display:block;font-size:clamp(28px,4.3vw,58px);line-height:1.02;letter-spacing:-.055em;font-weight:800}
+.cover-content{display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,68px)}
+.hero h1{margin:0;color:#25110b;font-size:clamp(35px,4.4vw,61px);line-height:1.02;letter-spacing:-.055em;font-weight:800}
+.hero h1 span{color:#b73108}
+.hero .sub{margin-top:14px;max-width:38ch;color:#6e4b3e;font-size:clamp(15px,1.6vw,18px);line-height:1.45;opacity:1}
+.hero .ctas{margin:30px 0 0;gap:9px 16px;align-items:center}
+.hero .hb{min-height:44px;flex:0 1 auto;padding:0 21px;border-radius:999px;font-size:15px;justify-content:center}
+.hero .hb1{
+  min-height:49px;
+  padding:0 26px;
+  border:1px solid #ffc497;
+  color:#281000;
+  background:linear-gradient(110deg,#ffb773 0%,#fa9348 44%,#ee5708 100%);
+  box-shadow:0 0 0 4px #2e170f,0 0 0 5px #966651;
+}
+.hero .hb1:hover{background:linear-gradient(110deg,#ffc88f,#fa9d58 43%,#ef6017)}
+.hero .hb:focus-visible{outline-color:#a32c08;outline-offset:7px}
+.hero .hb2{background:transparent;border:0;color:#5c2e20;padding-inline:5px;text-underline-offset:4px}
+.hero .hb2:hover{text-decoration:underline;background:transparent}
+.hero .hl-metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:32px;border-color:#eadbd3}
+.hero .hl-metrics>div{padding:15px 0 0}
+.hero .hl-metrics>div+div{padding-left:14px;border-color:#eadbd3}
+.hero .hl-metrics strong{color:#490e00;font-size:clamp(27px,3vw,40px)}
+.hero .hl-metrics strong span{font-size:.5em}
+.hero .hl-metrics p{font-size:13px;margin-top:5px;color:#6e4b3e}
+@media(max-width:720px){
+  body[data-s="start"] .hero{padding:10px}
+  .cover-shell{grid-template-columns:1fr;width:min(100%,450px);padding:6px;border-radius:19px}
+  .cover-brand{min-height:0;gap:clamp(12px,4svh,29px);padding:clamp(11px,2.5svh,20px) 16px;border-radius:13px}
+  .cover-brand .logo{width:105px}
+  .cover-identity p{margin-bottom:2px}
+  .cover-identity strong{font-size:clamp(25px,7.6vw,36px)}
+  .cover-content{padding:clamp(13px,3.4svh,25px) 15px 13px}
+  .hero h1{font-size:clamp(27px,8vw,40px)}
+  .hero .sub{margin-top:7px;font-size:14px}
+  .hero .ctas{flex-direction:column;align-items:stretch;margin-top:17px;gap:5px}
+  .hero .hb{min-height:38px;font-size:14px}
+  .hero .hb1{align-self:stretch;min-height:44px;margin-inline:4px}
+  .hero .hl-metrics{margin-top:8px}
+  .hero .hl-metrics>div{padding-top:8px}
+  .hero .hl-metrics p{font-size:12px;margin-top:3px}
+}
+@media(max-width:720px) and (max-height:470px){
+  .cover-brand{gap:9px;padding-block:9px}
+  .cover-content{padding-block:10px}
+  .hero .ctas{margin-top:11px}
+  .hero .hl-metrics{margin-top:4px}
+}
+@media(max-height:520px) and (orientation:landscape) and (min-width:500px){
+  body[data-s="start"] .hero{padding:10px}
+  .cover-shell{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);width:min(100%,880px)}
+  .cover-brand{min-height:0;padding:16px}
+  .cover-content{padding:12px 17px}
+  .hero h1{font-size:30px}
+  .hero .sub{margin-top:6px;font-size:14px}
+  .hero .ctas{margin-top:16px}
+  .hero .hl-metrics{margin-top:9px}
+}
+
 </style></head>
 <body data-s="start">
 <div class="intro" id="intro" aria-hidden="true"><div class="g"></div><div class="gl h"></div><div class="gl v"></div>
@@ -303,7 +398,9 @@ body[data-s=start] .hero{display:grid}body[data-s=start] .app,body[data-s=start]
 <svg class="cur" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#D83902" stroke-width="1.6" stroke-linejoin="round"/></svg>
 <div class="ld"><div><i></i></div>Preparando seu briefing</div></div>
 <section class="hero" id="hero" aria-label="Apresentação do briefing">
-<div class="a" style="--d:.1s"><span class="plate"><svg role="img" aria-label="Amorim" class="logo" viewBox="0 0 1209 213" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <div class="cover-shell">
+    <div class="cover-brand a" style="--d:.1s">
+      <svg role="img" aria-label="Amorim" class="logo" viewBox="0 0 1209 213" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M283.375 212.911H227.105L59.8181 53.5904V0L283.375 212.911Z" fill="url(#paint0_linear_268_17_c)"/>
 <path d="M362.456 212.911H306.186L138.9 53.735V0L362.456 212.911Z" fill="url(#paint1_linear_268_17_c)"/>
 <path d="M405.038 170.329H532.784V212.911H405.038L362.456 170.329V42.583H405.038V170.329Z" fill="url(#paint2_linear_268_17_c)"/>
@@ -366,19 +463,23 @@ body[data-s=start] .hero{display:grid}body[data-s=start] .app,body[data-s=start]
 <stop offset="1" stop-color="#490E00"/>
 </linearGradient>
 </defs>
-</svg></span></div>
-<div class="hl-main"><div class="hl-copy">
-<p class="eyebrow a" style="--d:.2s">Restaurante &amp; Marmitaria</p>
-<h1 class="a" style="--d:.3s"><span class="k">Casa Mesquita</span><br>Briefing de <span class="t">marketing</span></h1>
-<p class="sub a" style="--d:.5s">Conte o que você deseja para o restaurante e como podemos ajudar nos próximos meses.</p>
-<div class="ctas a" style="--d:.65s"><button class="hb hb1" id="hbtn" type="button"><span class="hb-sheen" aria-hidden="true"></span><span class="hb-label">Iniciar briefing</span><span class="ar" aria-hidden="true">→</span></button>
-<a class="hb hb2" href="https://amorim-designer.pages.dev/" target="_blank" rel="noopener noreferrer">Conhecer meu trabalho <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2L7.5 8.5"/></svg></a></div></div>
-<div class="hl-vis a" style="--d:.38s" aria-hidden="true">
-  <div class="hero-ray"></div>
-  <div class="hero-card"><div class="card-mark"><i></i><i></i><i></i></div><div class="card-lines"><i></i><i></i></div></div>
-  <div class="hero-fold"></div>
-</div></div>
-<div class="hl-metrics a" style="--d:.9s"><div><strong>+4<span>anos</span></strong><p>de experiência na área.</p></div><div><strong>+80<span>projetos</span></strong><p>desenvolvidos.</p></div></div>
+</svg>
+      <div class="cover-identity">
+        <p>Restaurante &amp; Marmitaria</p>
+        <strong>Casa Mesquita</strong>
+      </div>
+    </div>
+    <div class="cover-content">
+      <div class="cover-copy a" style="--d:.2s">
+        <h1>Briefing de <span>marketing</span></h1>
+        <p class="sub">Conte o que você deseja para o restaurante e como podemos ajudar nos próximos meses.</p>
+      </div>
+      <div class="ctas a" style="--d:.3s"><button class="hb hb1" id="hbtn" type="button"><span class="hb-sheen" aria-hidden="true"></span><span class="hb-label">Iniciar briefing</span></button>
+<a class="hb hb2" href="https://amorim-designer.pages.dev/" target="_blank" rel="noopener noreferrer">Conhecer meu trabalho <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2L7.5 8.5"/></svg></a></div>
+      <div class="hl-metrics a" style="--d:.4s"><div><strong>+4<span>anos</span></strong><p>de experiência na área.</p></div><div><strong>+80<span>projetos</span></strong><p>desenvolvidos.</p></div></div>
+
+    </div>
+  </div>
 </section>
 <div class="app"><div class="top"><svg role="img" aria-label="Amorim" class="logo" viewBox="0 0 1209 213" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M283.375 212.911H227.105L59.8181 53.5904V0L283.375 212.911Z" fill="url(#paint0_linear_268_17_a)"/>
