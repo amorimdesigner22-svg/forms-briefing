@@ -328,6 +328,86 @@ body[data-s="start"] .hero {
   .hero .hl-metrics{margin-top:9px}
 }
 
+
+.cover-shell{position:relative;isolation:isolate;grid-template-rows:auto}
+.cover-surface{
+  grid-area:1 / 1;position:relative;isolation:isolate;overflow:hidden;pointer-events:none;
+  border-radius:16px;border:1px solid #f69b627d;
+  background:radial-gradient(ellipse at 97% 3%,#b54522 0%,transparent 61%),
+    linear-gradient(146deg,#4a180d 8%,#490e00 57%,#883018 100%);
+}
+.cover-surface::before,.cover-surface::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  pointer-events:none;
+}
+.cover-surface::before{
+  inset:-11% 12% -90% -49%;
+  border-radius:44% 56% 38% 62% / 28% 58% 42% 72%;
+  background:linear-gradient(152deg,#582415 6%,#2a100c 48%,#180c0b 89%);
+  filter:blur(clamp(12px,1.85vw,28px));
+  transform-origin:67% 45%;
+  transform:rotate(-18deg);
+  animation:closing-wave 19s ease-in-out infinite;
+}
+.cover-surface::after{
+  inset:-27% 48% -55% -58%;
+  border-radius:44% 56% 65% 35% / 45% 32% 68% 55%;
+  background:linear-gradient(124deg,rgba(161,59,30,.50),rgba(81,29,16,0) 78%);
+  filter:blur(clamp(18px,3vw,42px));
+  transform:rotate(12deg);
+  animation:closing-underflow 23s ease-in-out infinite;
+}
+@keyframes closing-wave{
+  0%,100%{transform:translate3d(0,0,0) rotate(-18deg)}
+  34%{transform:translate3d(10%,-11%,0) rotate(-29deg) scaleX(.97)}
+  69%{transform:translate3d(-9%,3%,0) rotate(-9deg) scaleX(1.06)}
+}
+@keyframes closing-underflow{
+  0%,100%{transform:translate3d(0,0,0) rotate(12deg)}
+  43%{transform:translate3d(16%,14%,0) rotate(-12deg) scale(1.09)}
+  73%{transform:translate3d(-8%,-11%,0) rotate(19deg)}
+}
+
+.cover-brand{grid-area:1 / 1;position:relative;background:none;color:#fff8f1;min-width:0}
+.cover-brand .logo{filter:brightness(0) saturate(100%) invert(90%) sepia(16%) saturate(1468%) hue-rotate(313deg) brightness(104%) contrast(101%)}
+.cover-identity p{color:#ffd6be}
+.cover-content{grid-area:1 / 2;min-width:0}
+@media(max-width:720px) and (orientation:portrait){
+  body[data-s="start"] .hero{padding:6px}
+  .cover-shell{
+    width:min(100%,540px);
+    min-height:calc(100svh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 12px);
+    grid-template-rows:auto minmax(min-content,1fr) auto auto;
+    padding:5px;
+    border-radius:23px;
+  }
+  .cover-surface{grid-area:1 / 1 / 3 / 2;border-radius:17px}
+  .cover-brand{grid-area:1 / 1;padding:clamp(14px,4svh,36px) clamp(17px,6vw,33px) 0;gap:clamp(12px,4svh,38px)}
+  .cover-brand .logo{width:clamp(100px,31vw,150px)}
+  .cover-identity strong{font-size:clamp(27px,8.6vw,43px)}
+  .cover-content{display:contents}
+  .cover-copy{
+    position:relative;grid-area:2 / 1;align-self:end;
+    padding:clamp(13px,3.6svh,40px) clamp(17px,6vw,33px) clamp(16px,5svh,50px);
+  }
+  .hero h1{color:#fff8f1;font-size:clamp(29px,9vw,46px)}
+  .hero h1 span{color:#ffbe96}
+  .hero .sub{color:#ffede2;margin-top:9px}
+  .hero .ctas{grid-area:3 / 1;margin:0;padding:clamp(14px,4svh,28px) clamp(14px,5vw,27px) 0;gap:4px}
+  .hero .hl-metrics{grid-area:4 / 1;margin:0 clamp(14px,5vw,27px);padding:0 0 clamp(9px,2.7svh,20px)}
+  .hero .hl-metrics>div{padding-top:10px}
+}
+@media(max-width:720px) and (orientation:portrait) and (max-height:510px){
+  .cover-brand{padding-top:10px;gap:8px}
+  .cover-copy{padding-block:9px 12px}
+  .hero .ctas{padding-top:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .cover-surface::before,.cover-surface::after{animation:none}
+}
+
 </style></head>
 <body data-s="start">
 <div class="intro" id="intro" aria-hidden="true"><div class="g"></div><div class="gl h"></div><div class="gl v"></div>
@@ -399,6 +479,7 @@ body[data-s="start"] .hero {
 <div class="ld"><div><i></i></div>Preparando seu briefing</div></div>
 <section class="hero" id="hero" aria-label="Apresentação do briefing">
   <div class="cover-shell">
+    <div class="cover-surface" aria-hidden="true"></div>
     <div class="cover-brand a" style="--d:.1s">
       <svg role="img" aria-label="Amorim" class="logo" viewBox="0 0 1209 213" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M283.375 212.911H227.105L59.8181 53.5904V0L283.375 212.911Z" fill="url(#paint0_linear_268_17_c)"/>
