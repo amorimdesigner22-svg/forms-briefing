@@ -887,10 +887,10 @@ const Q=[
   }
 ];
 const N=Q.length;let S={A:{},step:-1,sending:false,fail:false};
-try{const d=JSON.parse(LS.g(KEY)||"null");if(d&&d.A){S.A=d.A;S.step=Math.max(-1,Math.min(d.step,N))}}catch(e){}
+try{const d=JSON.parse(LS.g(KEY)||"null");if(d&&d.A){S.A=d.A;S.deliveryId=d.deliveryId;S.step=Math.max(-1,Math.min(d.step,N))}}catch(e){}
 if(location.hash==="#novo"){LS.d(DONE);LS.d(KEY);S.A={};S.step=-1}
 if(LS.g(DONE))S.step=N+1;else S.step=-1;
-const save=()=>LS.s(KEY,JSON.stringify({A:S.A,step:S.step}));
+const save=()=>LS.s(KEY,JSON.stringify({A:S.A,step:S.step,deliveryId:S.deliveryId}));
 const val=q=>{const v=S.A[q.k];if(q.kind==="multi")return(v||[]).map(x=>x==="Outro"?"Outro: "+(S.A[q.k+"_outro"]||""):x).join("; ")||"—";let s=(v||"").trim();if(q.other&&s==="Outro")s+=": "+(S.A[q.k+"_outro"]||"").trim();if(q.extra&&(S.A[q.extra.k]||"").trim())s+=" ("+S.A[q.extra.k].trim()+")";return s||"—"};
 const summary=()=>"BRIEFING DE MARKETING | CASA MESQUITA\n\n"+Q.map((q,i)=>(i+1)+". "+q.l+"\n"+val(q)).join("\n\n");
 const words = value => (value.match(/[\p{L}\p{N}]+/gu) || []).filter(word => Array.from(word).length > 1).length;
@@ -941,10 +941,19 @@ if(dir)scrollTo({top:0,behavior:"smooth"})}
 function go(n,dir){S.step=n;save();draw(dir,true);if(n<0)setTimeout(()=>{const b=$("#hbtn");b&&b.focus({preventScroll:true})},60)}
 function next(){const q=Q[S.step],e=check(q);if(e){$("#err").textContent=e;const f=$("#f")||$("#f2");f&&f.focus();return}go(S.step+1,1)}
 async function send(){if(S.sending)return;const invalid=Q.findIndex(q=>check(q));if(invalid>=0){go(invalid,-1);$("#err").textContent=check(Q[invalid]);return;}S.sending=true;S.fail=false;draw(0,false);
-const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const id=S.deliveryId||(S.deliveryId=Date.now().toString(36)+Math.random().toString(36).slice(2,7));save();
 const data={id,enviadoEm:new Date().toISOString(),projeto:"Briefing de Marketing - Casa Mesquita",_subject:"Briefing de Marketing - Casa Mesquita",respostas:Q.map(q=>({pergunta:q.l,resposta:val(q)})),texto:summary()};
 let ok=false;
-try{if(ENDPOINT){const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)});ok=r.ok}}catch(e){}
+try {
+  const options={method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(data)};
+  const pdf=await fetch("/api/casa-mesquita-pdf",options);
+  const status=await pdf.json().catch(()=>null);
+  if(pdf.ok&&status?.status==="ok")ok=true;
+  else if(pdf.status===404||(pdf.status===503&&status?.status==="not_configured")){
+    const fallback=await fetch(ENDPOINT,options);
+    ok=fallback.ok;
+  }
+}catch(e){}
 S.sending=false;
 if(ok){LS.s(DONE,"1");LS.d(KEY);S.step=N+1;draw(1,false);scrollTo({top:0})}else{S.fail=true;draw(0,false);$("#err").textContent="O envio não foi concluído.";}}
 stage.addEventListener("click",async e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a;
